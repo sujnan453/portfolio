@@ -127,7 +127,7 @@
 </section>
 
 <!-- ============ STATUS BAND ============ -->
-<section class="shell status-band" aria-label="Availability">
+<section class="shell status-band">
   <div class="status-icon" aria-hidden="true">
     <svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
   </div>
@@ -179,12 +179,12 @@
       or a dashboard — not just a list copied onto a résumé.
     </p>
 
-    <div class="tabs" role="tablist" aria-label="Skill areas">
-      <button class="tab is-active" role="tab" aria-selected="true" data-track="all" type="button">All areas</button>
-      <button class="tab" role="tab" aria-selected="false" data-track="data" type="button">Data &amp; BI</button>
-      <button class="tab" role="tab" aria-selected="false" data-track="web" type="button">Web</button>
-      <button class="tab" role="tab" aria-selected="false" data-track="ai" type="button">AI &amp; Vision</button>
-      <button class="tab" role="tab" aria-selected="false" data-track="workflow" type="button">Workflow</button>
+    <div class="tabs">
+      <button class="tab is-active" aria-pressed="true" data-track="all" type="button">All areas</button>
+      <button class="tab" aria-pressed="false" data-track="data" type="button">Data &amp; BI</button>
+      <button class="tab" aria-pressed="false" data-track="web" type="button">Web</button>
+      <button class="tab" aria-pressed="false" data-track="ai" type="button">AI &amp; Vision</button>
+      <button class="tab" aria-pressed="false" data-track="workflow" type="button">Workflow</button>
     </div>
 
     <div class="track-grid" id="trackGrid">
@@ -548,42 +548,42 @@
         <span>What kind of roles are you looking for?</span>
         <span class="faq-plus" aria-hidden="true"></span>
       </button>
-      <div class="faq-a"><p>Entry-level data analyst, BI / reporting analyst, or frontend developer roles. I'm also happy to start with an internship that can grow into a full-time position.</p></div>
+      <div class="faq-a" hidden><p>Entry-level data analyst, BI / reporting analyst, or frontend developer roles. I'm also happy to start with an internship that can grow into a full-time position.</p></div>
     </div>
     <div class="faq">
       <button class="faq-q" type="button" aria-expanded="false">
         <span>Are you open to relocating?</span>
         <span class="faq-plus" aria-hidden="true"></span>
       </button>
-      <div class="faq-a"><p>Yes. I'm based in Karkala, Karnataka, and open to moving for the right team. I'm also set up to work remotely — this site, my projects and all my coursework were done on my own machine.</p></div>
+      <div class="faq-a" hidden><p>Yes. I'm based in Karkala, Karnataka, and open to moving for the right team. I'm also set up to work remotely — this site, my projects and all my coursework were done on my own machine.</p></div>
     </div>
     <div class="faq">
       <button class="faq-q" type="button" aria-expanded="false">
         <span>What's your strongest area?</span>
         <span class="faq-plus" aria-hidden="true"></span>
       </button>
-      <div class="faq-a"><p>Data analytics and BI — Power BI, Excel, Power Query and SQL. I also build the frontend around a report, so I can take a dashboard from raw data to a page someone can actually use.</p></div>
+      <div class="faq-a" hidden><p>Data analytics and BI — Power BI, Excel, Power Query and SQL. I also build the frontend around a report, so I can take a dashboard from raw data to a page someone can actually use.</p></div>
     </div>
     <div class="faq">
       <button class="faq-q" type="button" aria-expanded="false">
         <span>Do you have real project experience?</span>
         <span class="faq-plus" aria-hidden="true"></span>
       </button>
-      <div class="faq-a"><p>Four substantial projects, including a feedback platform built for my college and two analytics dashboards. They were self-driven or part of coursework rather than paid client work — code and notes are on GitHub.</p></div>
+      <div class="faq-a" hidden><p>Four substantial projects, including a feedback platform built for my college and two analytics dashboards. They were self-driven or part of coursework rather than paid client work — code and notes are on GitHub.</p></div>
     </div>
     <div class="faq">
       <button class="faq-q" type="button" aria-expanded="false">
         <span>Are you available immediately?</span>
         <span class="faq-plus" aria-hidden="true"></span>
       </button>
-      <div class="faq-a"><p>Yes — I graduated in 2026 and I'm available now for internships and full-time roles. I can start as soon as the paperwork allows.</p></div>
+      <div class="faq-a" hidden><p>Yes — I graduated in 2026 and I'm available now for internships and full-time roles. I can start as soon as the paperwork allows.</p></div>
     </div>
     <div class="faq">
       <button class="faq-q" type="button" aria-expanded="false">
         <span>Can I see your résumé?</span>
         <span class="faq-plus" aria-hidden="true"></span>
       </button>
-      <div class="faq-a"><p>Of course — use the Résumé button in the header or the download link at the bottom of the page. If you'd prefer it by email, write to sujnan453@gmail.com and I'll send the PDF.</p></div>
+      <div class="faq-a" hidden><p>Of course — use the Résumé button in the header or the download link at the bottom of the page. If you'd prefer it by email, write to sujnan453@gmail.com and I'll send the PDF.</p></div>
     </div>
   </div>
 </section>
@@ -652,7 +652,7 @@
 </footer>
 
 <!-- ============ RÉSUMÉ BAR ============ -->
-<div class="newsletter" id="newsletter" role="region" aria-label="Résumé download">
+<div class="newsletter" id="newsletter" role="region">
   <span class="newsletter-icon" aria-hidden="true">
     <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14l3 3 3-3"/></svg>
   </span>

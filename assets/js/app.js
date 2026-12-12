@@ -52,10 +52,10 @@
     tab.addEventListener("click", () => {
       tabs.forEach((t) => {
         t.classList.remove("is-active");
-        t.setAttribute("aria-selected", "false");
+        t.setAttribute("aria-pressed", "false");
       });
       tab.classList.add("is-active");
-      tab.setAttribute("aria-selected", "true");
+      tab.setAttribute("aria-pressed", "true");
 
       const track = tab.dataset.track;
       let shown = 0;
@@ -76,10 +76,14 @@
       $$(".faq").forEach((f) => {
         f.classList.remove("is-open");
         $(".faq-q", f)?.setAttribute("aria-expanded", "false");
+        const ans = f.querySelector(".faq-a");
+        if (ans) ans.hidden = true;
       });
       if (!open) {
         faq.classList.add("is-open");
         btn.setAttribute("aria-expanded", "true");
+        const ans = faq.querySelector(".faq-a");
+        if (ans) ans.hidden = false;
       }
     });
   });
@@ -206,10 +210,31 @@
   }
 
   /* ---------------- keyboard ---------------- */
+  function getModalFocusables() {
+    if (!modal || modal.hidden) return [];
+    return [...modal.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
+    )].filter((el) => el.offsetParent !== null);
+  }
+
   addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (modal && !modal.hidden) closeModal();
       closeNav();
+      return;
+    }
+    if (e.key === "Tab" && modal && !modal.hidden) {
+      const focusables = getModalFocusables();
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 
