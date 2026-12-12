@@ -29,7 +29,7 @@ portfolio-v2/
 ├── index.html                          page content + all sections
 ├── assets/
 │   ├── css/style.css                  design system + portfolio overrides
-│   ├── js/app.js                      tabs, FAQ, modal, counters, résumé bar
+│   ├── js/app.js                      filter buttons, FAQ, modal, counters, résumé bar
 │   ├── img/hero-code.jpg              hero photo (Unsplash, free to use)
 │   ├── img/sujnan.png                 avatar (GitHub profile picture)
 │   └── Sujnan-Acharya-Resume.pdf      résumé download
@@ -53,7 +53,7 @@ portfolio-v2/
 
 ## Interactions
 
-- **Skill tabs** filter the cards
+- **Skill filter buttons** (with `aria-pressed`) filter the cards
 - **FAQ** accordion (one open at a time)
 - **Hire me / Email me** open a contact modal; submitting it opens the user's
   email app with the message pre-filled (no backend, no data stored)
