@@ -29,16 +29,16 @@ portfolio-v2/
 ├── index.html                          page content + all sections
 ├── assets/
 │   ├── css/style.css                  design system + portfolio overrides
-│   ├── js/app.js                      filter buttons, FAQ, modal, counters, résumé bar
+│   ├── js/app.js                      filter buttons, FAQ, modal, counters, resume bar
 │   ├── img/hero-code.jpg              hero photo (Unsplash, free to use)
 │   ├── img/sujnan.png                 avatar (GitHub profile picture)
-│   └── Sujnan-Acharya-Resume.pdf      résumé download
+│   └── Sujnan-Acharya-Resume.pdf      resume download
 └── README.md
 ```
 
 ## Sections
 
-1. **Header** — avatar, name, nav, "Open to work" status, Résumé, Hire me
+1. **Header** — avatar, name, nav, "Open to work" status, Resume, Hire me
 2. **Hero** — photo, portrait, headline, yellow ribbon, primary CTAs
 3. **Availability band** — green "available from day one" strip
 4. **About** — short intro + six-stat band with animated counters
@@ -47,8 +47,8 @@ portfolio-v2/
 7. **Journey** — education & NSS timeline + certification chips
 8. **Working with me** — four promises + direct contact tiles
 9. **FAQ** — accordion of recruiter questions
-10. **CTA** — email / résumé buttons
-11. **Footer** — links, socials and a dismissible résumé bar
+10. **CTA** — email / resume buttons
+11. **Footer** — links, socials and a dismissible resume bar
 
 ## Interactions
 
@@ -58,7 +58,7 @@ portfolio-v2/
 - **FAQ** accordion (one open at a time)
 - **Hire me / Email me** open a contact modal; submitting it opens the user's
   email app with the message pre-filled (no backend, no data stored)
-- **Résumé bar** can be dismissed for the session
+- **Resume bar** can be dismissed for the session
 - Click burst: a short radial pulse of rays at the pointer, indigo on light areas and white on dark ones (mouse only; off for touch and `prefers-reduced-motion`)
 - Animated stat counters, scroll reveals, sticky header shadow
 - Keyboard: `Esc` closes the open popup or mobile menu; focus stays trapped in dialogs
@@ -71,7 +71,7 @@ portfolio-v2/
 | Name / tagline | `index.html` → header brand, hero `<h1>`, footer |
 | Avatar | replace `assets/img/sujnan.png` |
 | Hero photo | replace `assets/img/hero-code.jpg` |
-| Résumé PDF | replace `assets/Sujnan-Acharya-Resume.pdf` |
+| Resume PDF | replace `assets/Sujnan-Acharya-Resume.pdf` |
 | Colours | `assets/css/style.css` → `:root` (`--indigo`, `--yellow`, `--bg`) |
 | Stats | the `.stats-band` block (use `data-count` to animate) |
 | Skill cards | `<article class="track-card" data-track="...">` |

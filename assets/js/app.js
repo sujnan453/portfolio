@@ -105,7 +105,7 @@
     });
   });
 
-  /* ---------------- résumé bar ---------------- */
+  /* ---------------- resume bar ---------------- */
   const newsletter = $("#newsletter");
   const NL_KEY = "sa-resume-bar-dismissed";
   try {
