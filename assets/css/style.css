@@ -1098,6 +1098,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .modal-box form .btn { margin-top: 8px; }
 .modal-note { margin-top: 14px; font-size: 0.76rem; color: var(--muted); text-align: center; }
 
+/* ---- notice popup ---- */
+.notice-box { width: min(520px, 100%); }
+.notice-body { margin-top: 12px; display: grid; gap: 10px; font-size: 0.9rem; line-height: 1.65; color: var(--muted); }
+.notice-body strong { color: var(--ink); }
+.notice-actions { margin-top: 22px; display: flex; justify-content: flex-end; }
+
 /* =========================================================
    TOAST
    ========================================================= */
