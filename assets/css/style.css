@@ -1582,4 +1582,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   .brand-text strong { font-size: 0.86rem; letter-spacing: 0; }
   .brand-text small { font-size: 0.5rem; letter-spacing: 0.16em; }
 }
+@media (max-width: 400px) {
+  .header-inner { gap: 8px; }
+  .header-actions { gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-avatar { width: 36px; height: 36px; }
+  .brand-text strong { font-size: 0.78rem; }
+  .brand-text small { font-size: 0.46rem; }
+  .header-actions .btn-solid { padding: 8px 12px; }
+  .hamburger { width: 38px; height: 38px; }
+}
 

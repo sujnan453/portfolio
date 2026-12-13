@@ -30,7 +30,7 @@ portfolio-v2/
 ├── assets/
 │   ├── css/style.css                  design system + portfolio overrides
 │   ├── js/app.js                      filter buttons, FAQ, modal, counters, resume bar
-│   ├── img/hero-code.jpg              hero photo (Unsplash, free to use)
+│   ├── img/hero-code.webp             hero photo (Unsplash, free to use)
 │   ├── img/sujnan.png                 avatar (GitHub profile picture)
 │   └── Sujnan-Acharya-Resume.pdf      resume download
 └── README.md
@@ -70,7 +70,7 @@ portfolio-v2/
 |---|---|
 | Name / tagline | `index.html` → header brand, hero `<h1>`, footer |
 | Avatar | replace `assets/img/sujnan.png` |
-| Hero photo | replace `assets/img/hero-code.jpg` |
+| Hero photo | replace `assets/img/hero-code.webp` |
 | Resume PDF | replace `assets/Sujnan-Acharya-Resume.pdf` |
 | Colours | `assets/css/style.css` → `:root` (`--indigo`, `--yellow`, `--bg`) |
 | Stats | the `.stats-band` block (use `data-count` to animate) |
