@@ -734,7 +734,7 @@ ul { margin: 0; padding: 0; list-style: none; }
    ========================================================= */
 .timeline {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 18px;
   margin-top: 36px;
   position: relative;
@@ -1169,6 +1169,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .stats-band { grid-template-columns: repeat(3, 1fr); }
   .stats-band div:nth-child(4) { border-left: 0; }
   .stats-band div:nth-child(n + 4) { border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
+  .timeline::before { display: none; }
 }
 
 @media (max-width: 900px) {

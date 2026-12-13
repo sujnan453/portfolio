@@ -44,7 +44,7 @@ portfolio-v2/
 4. **About** — short intro + six-stat band with animated counters
 5. **Skills** — six cards filtered by area (Data & BI / Web / AI & Vision / Workflow)
 6. **Projects** — four detailed project cards
-7. **Journey** — education & NSS timeline + certification chips
+7. **Journey** - education, projects, graduation and freelance website work timeline + certification chips
 8. **Working with me** — four promises + direct contact tiles
 9. **FAQ** — accordion of recruiter questions
 10. **CTA** — email / resume buttons
