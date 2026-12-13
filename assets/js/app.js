@@ -300,83 +300,25 @@
   if (finePointer && !reduced) {
     const root = document.documentElement;
     const dot = document.createElement("div");
-    const ring = document.createElement("div");
     dot.className = "cursor-dot";
-    ring.className = "cursor-ring";
     dot.setAttribute("aria-hidden", "true");
-    ring.setAttribute("aria-hidden", "true");
-    document.body.append(dot, ring);
+    document.body.appendChild(dot);
 
-    const TARGETS = "a, button, summary, label, input, textarea, select, [role='button']";
     const FIELDS = "input, textarea, select";
-    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-
-    let px = innerWidth / 2;
-    let py = innerHeight / 2;
-    let hovered = null;
-    let pressed = false;
-
-    function paint() {
-      dot.style.transform = `translate3d(${px}px, ${py}px, 0)`;
-
-      const field = !!hovered && hovered.matches(FIELDS);
-      let ox = 0;
-      let oy = 0;
-      let scale = 0.4;
-
-      if (hovered && !field) {
-        const r = hovered.getBoundingClientRect();
-        scale = 1.6;
-        if (r.width <= 340 && r.height <= 180) {
-          ox = clamp((r.left + r.width / 2 - px) * 0.25, -14, 14);
-          oy = clamp((r.top + r.height / 2 - py) * 0.25, -14, 14);
-        }
-      }
-
-      if (pressed && hovered) scale *= 0.8;
-
-      ring.style.transform = `translate3d(${px + ox}px, ${py + oy}px, 0) scale(${scale})`;
-      ring.style.opacity = hovered && !field ? "1" : "0";
-    }
-
-    function onDark(node) {
-      return darkBehind(node);
-    }
 
     addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
 
-      px = e.clientX;
-      py = e.clientY;
+      dot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
 
-      const el = e.target instanceof Element ? e.target.closest(TARGETS) : null;
-      if (el !== hovered) {
-        hovered = el;
-        ring.classList.toggle("is-on-dark", el ? onDark(el) : false);
-      }
-      paint();
-
-      const field = !!el && el.matches(FIELDS);
+      const field = e.target instanceof Element && e.target.closest(FIELDS);
       root.classList.toggle("has-cursor", !field);
       dot.style.opacity = field ? "0" : "1";
     }, { passive: true });
 
-    addEventListener("pointerdown", () => {
-      pressed = true;
-      paint();
-    });
-
-    addEventListener("pointerup", () => {
-      pressed = false;
-      paint();
-    });
-
     document.addEventListener("mouseleave", () => {
-      hovered = null;
-      pressed = false;
       root.classList.remove("has-cursor");
       dot.style.opacity = "0";
-      ring.style.opacity = "0";
     });
   }
 
@@ -423,31 +365,20 @@
         }
 
         const e = easeOut(u);
-        const alpha = 1 - u;
-        ctx.globalAlpha = alpha;
-
-        if (b.kind === "ring") {
-          ctx.globalAlpha = alpha * 0.55;
-          ctx.strokeStyle = b.ink;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, 5 + 13 * e, 0, Math.PI * 2);
-          ctx.stroke();
-        } else {
-          ctx.strokeStyle = b.ink;
-          ctx.lineWidth = 2;
-          ctx.lineCap = "round";
-          const near = 6 + b.reach * e;
-          const far = near + b.len * (0.45 + 0.55 * e);
-          ctx.save();
-          ctx.translate(b.x, b.y);
-          ctx.rotate(b.a);
-          ctx.beginPath();
-          ctx.moveTo(0, -near);
-          ctx.lineTo(0, -far);
-          ctx.stroke();
-          ctx.restore();
-        }
+        ctx.globalAlpha = 1 - u;
+        ctx.strokeStyle = b.ink;
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        const near = 6 + b.reach * e;
+        const far = near + b.len * (0.45 + 0.55 * e);
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.a);
+        ctx.beginPath();
+        ctx.moveTo(0, -near);
+        ctx.lineTo(0, -far);
+        ctx.stroke();
+        ctx.restore();
       }
 
       ctx.globalAlpha = 1;
@@ -463,8 +394,6 @@
     function burst(x, y, dark) {
       if (bits.length > 44) return;
       const ink = dark ? "#ffffff" : "#29166f";
-
-      bits.push({ kind: "ring", x, y, ink, age: 0, life: 460 });
 
       for (let i = 0; i < 10; i++) {
         const long = i % 2 === 0;
