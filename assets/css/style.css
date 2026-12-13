@@ -388,7 +388,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* =========================================================
    UPDATE CARD
    ========================================================= */
-.update-wrap { margin-top: -34px; position: relative; z-index: 3; }
 .update-card {
   display: grid;
   grid-template-columns: 1.25fr 0.75fr;
@@ -429,15 +428,40 @@ ul { margin: 0; padding: 0; list-style: none; }
   background: var(--yellow);
   border-left: 3px dotted rgba(41, 22, 111, 0.28);
 }
-.dot {
-  position: absolute;
-  left: -9px;
-  width: 15px; height: 15px;
-  border-radius: 50%;
-  background: var(--bg);
+
+/* ---- update card as a popup ---- */
+.modal-box.update-modal {
+  width: min(760px, 100%);
+  padding: 0;
+  overflow: hidden;
+  background: var(--yellow-soft);
 }
-.dot-top { top: -7px; }
-.dot-bottom { bottom: -7px; }
+.update-modal .update-card { border-radius: 0; box-shadow: none; }
+.update-modal:focus { outline: none; }
+.update-modal .modal-close { z-index: 3; }
+.update-modal .update-right { gap: 12px; align-content: center; }
+.update-dismiss {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--indigo);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.update-dismiss:hover { color: #000; }
+
+@media (max-width: 560px) {
+  #updatePopup.modal { padding: 8px; }
+  #updatePopup .update-modal {
+    width: 100%;
+    max-height: calc(100dvh - 16px);
+    padding: 0;
+    border-radius: 16px;
+  }
+}
 
 /* =========================================================
    DEADLINE
@@ -1144,9 +1168,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-badge-right { display: none; }
   .update-card { grid-template-columns: 1fr; }
   .update-right { border-left: 0; border-top: 3px dotted rgba(41, 22, 111, 0.28); }
-  .dot { left: auto; top: -9px; }
-  .dot-top { left: 24px; }
-  .dot-bottom { right: 24px; }
   .safety-grid { grid-template-columns: 1fr; }
   .safety-right { border-left: 0; border-top: 1px solid #e8dcc0; }
   .timeline { grid-template-columns: 1fr 1fr; row-gap: 28px; }

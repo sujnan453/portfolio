@@ -133,6 +133,37 @@
     b.addEventListener("click", closeModal)
   );
 
+  /* ---------------- update popup ---------------- */
+  const updatePopup = $("#updatePopup");
+  const UPDATE_KEY = "sa-update-seen";
+  const updateBox = $(".update-modal", updatePopup || document.createElement("div"));
+  let updateLastFocus = null;
+
+  function openUpdate() {
+    if (!updatePopup || !updatePopup.hidden) return;
+    if (modal && !modal.hidden) return;
+    updateLastFocus = document.activeElement;
+    updatePopup.hidden = false;
+    document.body.style.overflow = "hidden";
+    setTimeout(() => updateBox?.focus(), 60);
+  }
+
+  function closeUpdate() {
+    if (!updatePopup || updatePopup.hidden) return;
+    updatePopup.hidden = true;
+    document.body.style.overflow = "";
+    try { sessionStorage.setItem(UPDATE_KEY, "1"); } catch { /* ignore */ }
+    if (updateLastFocus && updateLastFocus !== document.body) updateLastFocus.focus?.();
+  }
+
+  $$("[data-update-close]", updatePopup || document.createElement("div")).forEach((b) =>
+    b.addEventListener("click", closeUpdate)
+  );
+
+  let updateSeen = false;
+  try { updateSeen = sessionStorage.getItem(UPDATE_KEY) === "1"; } catch { /* ignore */ }
+  if (!updateSeen) setTimeout(openUpdate, 700);
+
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = nameInput.value.trim();
@@ -210,21 +241,29 @@
   }
 
   /* ---------------- keyboard ---------------- */
-  function getModalFocusables() {
-    if (!modal || modal.hidden) return [];
-    return [...modal.querySelectorAll(
+  function activeDialog() {
+    if (updatePopup && !updatePopup.hidden) return updatePopup;
+    if (modal && !modal.hidden) return modal;
+    return null;
+  }
+
+  function getModalFocusables(dialog) {
+    if (!dialog) return [];
+    return [...dialog.querySelectorAll(
       'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
     )].filter((el) => el.offsetParent !== null);
   }
 
   addEventListener("keydown", (e) => {
+    const dialog = activeDialog();
     if (e.key === "Escape") {
-      if (modal && !modal.hidden) closeModal();
+      if (dialog === updatePopup) closeUpdate();
+      else if (dialog === modal) closeModal();
       closeNav();
       return;
     }
-    if (e.key === "Tab" && modal && !modal.hidden) {
-      const focusables = getModalFocusables();
+    if (e.key === "Tab" && dialog) {
+      const focusables = getModalFocusables(dialog);
       if (focusables.length === 0) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];

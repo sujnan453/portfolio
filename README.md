@@ -40,26 +40,27 @@ portfolio-v2/
 
 1. **Header** — avatar, name, nav, "Open to work" status, Résumé, Hire me
 2. **Hero** — photo, portrait, headline, yellow ribbon, primary CTAs
-3. **Notice card** — "Open to full-time roles" with résumé / email actions
-4. **Availability band** — green "available from day one" strip
-5. **About** — short intro + six-stat band with animated counters
-6. **Skills** — six cards filtered by area (Data & BI / Web / AI & Vision / Workflow)
-7. **Projects** — four detailed project cards
-8. **Journey** — education & NSS timeline + certification chips
-9. **Working with me** — four promises + direct contact tiles
-10. **FAQ** — accordion of recruiter questions
-11. **CTA** — email / résumé buttons
-12. **Footer** — links, socials and a dismissible résumé bar
+3. **Availability band** — green "available from day one" strip
+4. **About** — short intro + six-stat band with animated counters
+5. **Skills** — six cards filtered by area (Data & BI / Web / AI & Vision / Workflow)
+6. **Projects** — four detailed project cards
+7. **Journey** — education & NSS timeline + certification chips
+8. **Working with me** — four promises + direct contact tiles
+9. **FAQ** — accordion of recruiter questions
+10. **CTA** — email / résumé buttons
+11. **Footer** — links, socials and a dismissible résumé bar
 
 ## Interactions
 
+- **Update popup** ("Open to full-time roles") appears on load, once per session;
+  `Maybe later`, the X, backdrop or `Esc` closes it
 - **Skill filter buttons** (with `aria-pressed`) filter the cards
 - **FAQ** accordion (one open at a time)
 - **Hire me / Email me** open a contact modal; submitting it opens the user's
   email app with the message pre-filled (no backend, no data stored)
 - **Résumé bar** can be dismissed for the session
 - Animated stat counters, scroll reveals, sticky header shadow
-- Keyboard: `Esc` closes the contact modal or mobile menu; focus stays trapped in the dialog
+- Keyboard: `Esc` closes the open popup or mobile menu; focus stays trapped in dialogs
 - Respects `prefers-reduced-motion`
 
 ## Editing
