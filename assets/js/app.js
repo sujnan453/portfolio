@@ -277,5 +277,111 @@
     }
   });
 
+  /* ---------------- click splash ---------------- */
+  const splash = $("#splash");
+
+  if (splash && !reduced) {
+    const ctx = splash.getContext("2d");
+    const palette = ["#29166f", "#ffcf0d", "#5541a8"];
+    let w = 0;
+    let h = 0;
+    let running = false;
+    const parts = [];
+
+    const resize = () => {
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth;
+      h = innerHeight;
+      splash.width = Math.round(w * ratio);
+      splash.height = Math.round(h * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+    };
+    resize();
+    addEventListener("resize", resize);
+
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          parts.splice(i, 1);
+          continue;
+        }
+
+        if (p.type === "ring") {
+          p.radius += 2.8;
+          ctx.globalAlpha = p.life * 0.5;
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          p.vy += 0.2;
+          p.vx *= 0.96;
+          p.vy *= 0.985;
+          p.x += p.vx;
+          p.y += p.vy;
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.globalAlpha = 1;
+
+      if (parts.length) {
+        requestAnimationFrame(tick);
+      } else {
+        running = false;
+        ctx.clearRect(0, 0, w, h);
+      }
+    }
+
+    function splashAt(x, y) {
+      if (parts.length > 240) return;
+
+      parts.push({
+        type: "ring",
+        x, y,
+        radius: 2,
+        life: 1,
+        decay: 0.03,
+        color: "#29166f",
+      });
+
+      const count = 12 + Math.floor(Math.random() * 5);
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 4.4;
+        parts.push({
+          type: "dot",
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.1,
+          size: 2 + Math.random() * 3,
+          life: 1,
+          decay: 0.017 + Math.random() * 0.012,
+          color: palette[(Math.random() * palette.length) | 0],
+        });
+      }
+
+      if (!running) {
+        running = true;
+        requestAnimationFrame(tick);
+      }
+    }
+
+    addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      splashAt(e.clientX, e.clientY);
+    }, { passive: true });
+  }
+
   console.log("%cSujnan Acharya — portfolio", "font:700 14px Inter;color:#29166f");
 })();
