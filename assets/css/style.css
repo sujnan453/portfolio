@@ -1098,11 +1098,30 @@ ul { margin: 0; padding: 0; list-style: none; }
 .modal-box form .btn { margin-top: 8px; }
 .modal-note { margin-top: 14px; font-size: 0.76rem; color: var(--muted); text-align: center; }
 
-/* ---- notice popup ---- */
-.notice-box { width: min(520px, 100%); }
-.notice-body { margin-top: 12px; display: grid; gap: 10px; font-size: 0.9rem; line-height: 1.65; color: var(--muted); }
-.notice-body strong { color: var(--ink); }
-.notice-actions { margin-top: 22px; display: flex; justify-content: flex-end; }
+/* ---- notice popup (left / right split) ---- */
+.notice-box {
+  width: min(760px, 100%);
+  padding: 0;
+  overflow: hidden;
+  background: var(--yellow-soft);
+}
+.notice-layout { display: grid; grid-template-columns: 1.35fr 0.65fr; }
+.notice-left { padding: 34px 38px; }
+.notice-left h2 { margin-top: 14px; font-size: 1.55rem; }
+.notice-body { margin-top: 4px; font-size: 0.92rem; line-height: 1.65; color: #3a2a78; }
+.notice-body p { margin-top: 10px; max-width: 58ch; }
+.notice-body p:first-child { margin-top: 12px; }
+.notice-body strong { color: var(--indigo); }
+.notice-right { padding: 28px; }
+.notice-right .btn { min-width: 140px; }
+.notice-box .modal-close { z-index: 2; }
+
+@media (max-width: 900px) {
+  .notice-layout { grid-template-columns: 1fr; }
+  .notice-left { padding: 32px 26px 22px; }
+  .notice-left h2 { font-size: 1.35rem; }
+  .notice-right { padding: 20px 26px; }
+}
 
 /* =========================================================
    TOAST
@@ -1555,5 +1574,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   .header-actions .btn-solid { display: none; }
   .brand-text strong { font-size: 0.86rem; letter-spacing: 0; }
   .brand-text small { font-size: 0.5rem; letter-spacing: 0.16em; }
+  #notice.modal { padding: 8px; }
+  #notice .notice-box {
+    width: 100%;
+    max-height: calc(100dvh - 16px);
+    padding: 0;
+    border-radius: 16px;
+  }
+  #notice .notice-left { padding: 28px 20px 20px; }
+  #notice .notice-right { padding: 18px 20px; }
 }
 
