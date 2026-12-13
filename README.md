@@ -53,14 +53,13 @@ portfolio-v2/
 
 ## Interactions
 
-- **Important-notice popup** appears on load (once per session, `Understood`/`Esc` closes it)
 - **Skill filter buttons** (with `aria-pressed`) filter the cards
 - **FAQ** accordion (one open at a time)
 - **Hire me / Email me** open a contact modal; submitting it opens the user's
   email app with the message pre-filled (no backend, no data stored)
 - **Résumé bar** can be dismissed for the session
 - Animated stat counters, scroll reveals, sticky header shadow
-- Keyboard: `Esc` closes the open popup or mobile menu; focus stays trapped in dialogs
+- Keyboard: `Esc` closes the contact modal or mobile menu; focus stays trapped in the dialog
 - Respects `prefers-reduced-motion`
 
 ## Editing

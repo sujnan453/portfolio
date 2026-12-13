@@ -133,37 +133,6 @@
     b.addEventListener("click", closeModal)
   );
 
-  /* ---------------- notice popup ---------------- */
-  const notice = $("#notice");
-  const noticeOk = $("#noticeOk");
-  const NOTICE_KEY = "sa-notice-seen";
-  let noticeLastFocus = null;
-
-  function openNotice() {
-    if (!notice || !notice.hidden) return;
-    noticeLastFocus = document.activeElement;
-    notice.hidden = false;
-    document.body.style.overflow = "hidden";
-    setTimeout(() => noticeOk?.focus(), 60);
-  }
-
-  function closeNotice() {
-    if (!notice || notice.hidden) return;
-    notice.hidden = true;
-    document.body.style.overflow = "";
-    try { sessionStorage.setItem(NOTICE_KEY, "1"); } catch { /* ignore */ }
-    if (noticeLastFocus && noticeLastFocus !== document.body) noticeLastFocus.focus?.();
-  }
-
-  $$("[data-notice-close]", notice || document.createElement("div")).forEach((b) =>
-    b.addEventListener("click", closeNotice)
-  );
-  noticeOk?.addEventListener("click", closeNotice);
-
-  let noticeSeen = false;
-  try { noticeSeen = sessionStorage.getItem(NOTICE_KEY) === "1"; } catch { /* ignore */ }
-  if (!noticeSeen) setTimeout(openNotice, 700);
-
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = nameInput.value.trim();
@@ -241,29 +210,21 @@
   }
 
   /* ---------------- keyboard ---------------- */
-  function activeDialog() {
-    if (notice && !notice.hidden) return notice;
-    if (modal && !modal.hidden) return modal;
-    return null;
-  }
-
-  function getModalFocusables(dialog) {
-    if (!dialog) return [];
-    return [...dialog.querySelectorAll(
+  function getModalFocusables() {
+    if (!modal || modal.hidden) return [];
+    return [...modal.querySelectorAll(
       'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
     )].filter((el) => el.offsetParent !== null);
   }
 
   addEventListener("keydown", (e) => {
-    const dialog = activeDialog();
     if (e.key === "Escape") {
-      if (dialog === notice) closeNotice();
-      else if (dialog === modal) closeModal();
+      if (modal && !modal.hidden) closeModal();
       closeNav();
       return;
     }
-    if (e.key === "Tab" && dialog) {
-      const focusables = getModalFocusables(dialog);
+    if (e.key === "Tab" && modal && !modal.hidden) {
+      const focusables = getModalFocusables();
       if (focusables.length === 0) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
