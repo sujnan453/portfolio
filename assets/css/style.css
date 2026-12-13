@@ -1183,6 +1183,15 @@ ul { margin: 0; padding: 0; list-style: none; }
     border-color 0.2s ease;
 }
 .cursor-ring.is-on-dark { border-color: #fff; }
+
+.burst-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 300;
+  pointer-events: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .cursor-ring { transition: opacity 0.18s ease; }
 }

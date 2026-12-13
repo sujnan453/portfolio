@@ -9,6 +9,23 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Walks up from a node to the first opaque background and reports whether it is dark.
+  function darkBehind(node) {
+    let el = node;
+    while (el && el.nodeType === 1) {
+      const m = getComputedStyle(el).backgroundColor.match(/rgba?\(([^)]+)\)/);
+      if (m) {
+        const c = m[1].split(",").map(Number);
+        const alpha = c.length > 3 ? c[3] : 1;
+        if (alpha > 0.5) {
+          return (c[0] * 0.299 + c[1] * 0.587 + c[2] * 0.114) / 255 < 0.55;
+        }
+      }
+      el = el.parentElement;
+    }
+    return false;
+  }
+
   /* ---------------- header ---------------- */
   const header = $("#siteHeader");
   const onScroll = () => header?.classList.toggle("is-stuck", scrollY > 8);
@@ -323,19 +340,7 @@
     }
 
     function onDark(node) {
-      let el = node;
-      while (el && el.nodeType === 1) {
-        const m = getComputedStyle(el).backgroundColor.match(/rgba?\(([^)]+)\)/);
-        if (m) {
-          const c = m[1].split(",").map(Number);
-          const alpha = c.length > 3 ? c[3] : 1;
-          if (alpha > 0.5) {
-            return (c[0] * 0.299 + c[1] * 0.587 + c[2] * 0.114) / 255 < 0.55;
-          }
-        }
-        el = el.parentElement;
-      }
-      return false;
+      return darkBehind(node);
     }
 
     addEventListener("pointermove", (e) => {
@@ -373,6 +378,119 @@
       dot.style.opacity = "0";
       ring.style.opacity = "0";
     });
+  }
+
+  /* ---------------- click burst ---------------- */
+  if (!reduced) {
+    const canvas = document.createElement("canvas");
+    canvas.className = "burst-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+
+    let vw = 0;
+    let vh = 0;
+    let frameId = 0;
+    let lastTime = 0;
+    const bits = [];
+
+    const fit = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      vw = innerWidth;
+      vh = innerHeight;
+      canvas.width = Math.round(vw * dpr);
+      canvas.height = Math.round(vh * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, vw, vh);
+    };
+    fit();
+    addEventListener("resize", fit, { passive: true });
+
+    const easeOut = (u) => 1 - Math.pow(1 - u, 3);
+
+    function frame(now) {
+      const dt = Math.min(now - lastTime || 16, 40);
+      lastTime = now;
+      ctx.clearRect(0, 0, vw, vh);
+
+      for (let i = bits.length - 1; i >= 0; i--) {
+        const b = bits[i];
+        b.age += dt;
+        const u = b.age / b.life;
+        if (u >= 1) {
+          bits.splice(i, 1);
+          continue;
+        }
+
+        const e = easeOut(u);
+        const alpha = 1 - u;
+        ctx.globalAlpha = alpha;
+
+        if (b.kind === "ring") {
+          ctx.globalAlpha = alpha * 0.55;
+          ctx.strokeStyle = b.ink;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, 5 + 13 * e, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = b.ink;
+          ctx.lineWidth = 2;
+          ctx.lineCap = "round";
+          const near = 6 + b.reach * e;
+          const far = near + b.len * (0.45 + 0.55 * e);
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.a);
+          ctx.beginPath();
+          ctx.moveTo(0, -near);
+          ctx.lineTo(0, -far);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      ctx.globalAlpha = 1;
+
+      if (bits.length) {
+        frameId = requestAnimationFrame(frame);
+      } else {
+        frameId = 0;
+        ctx.clearRect(0, 0, vw, vh);
+      }
+    }
+
+    function burst(x, y, dark) {
+      if (bits.length > 44) return;
+      const ink = dark ? "#ffffff" : "#29166f";
+
+      bits.push({ kind: "ring", x, y, ink, age: 0, life: 460 });
+
+      for (let i = 0; i < 10; i++) {
+        const long = i % 2 === 0;
+        bits.push({
+          kind: "ray",
+          x,
+          y,
+          ink,
+          a: (i / 10) * Math.PI * 2,
+          len: long ? 13 : 7,
+          reach: long ? 31 : 21,
+          age: 0,
+          life: 400,
+        });
+      }
+
+      if (!frameId) {
+        lastTime = 0;
+        frameId = requestAnimationFrame(frame);
+      }
+    }
+
+    addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      burst(e.clientX, e.clientY, darkBehind(e.target));
+    }, { passive: true });
   }
 
   console.log("%cSujnan Acharya — portfolio", "font:700 14px Inter;color:#29166f");
