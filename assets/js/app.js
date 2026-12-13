@@ -294,34 +294,6 @@
     }
   });
 
-  /* ---------------- pointer: precision cursor ---------------- */
-  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-  if (finePointer && !reduced) {
-    const root = document.documentElement;
-    const dot = document.createElement("div");
-    dot.className = "cursor-dot";
-    dot.setAttribute("aria-hidden", "true");
-    document.body.appendChild(dot);
-
-    const FIELDS = "input, textarea, select";
-
-    addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-
-      dot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
-
-      const field = e.target instanceof Element && e.target.closest(FIELDS);
-      root.classList.toggle("has-cursor", !field);
-      dot.style.opacity = field ? "0" : "1";
-    }, { passive: true });
-
-    document.addEventListener("mouseleave", () => {
-      root.classList.remove("has-cursor");
-      dot.style.opacity = "0";
-    });
-  }
-
   /* ---------------- click burst ---------------- */
   if (!reduced) {
     const canvas = document.createElement("canvas");
