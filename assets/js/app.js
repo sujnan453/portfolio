@@ -482,7 +482,7 @@
       }
 
       if (!frameId) {
-        lastTime = 0;
+        lastTime = performance.now();
         frameId = requestAnimationFrame(frame);
       }
     }
