@@ -277,129 +277,102 @@
     }
   });
 
-  /* ---------------- click splash ---------------- */
-  const splash = $("#splash");
+  /* ---------------- pointer: precision cursor ---------------- */
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  if (splash && !reduced) {
-    const ctx = splash.getContext("2d");
-    let w = 0;
-    let h = 0;
-    let running = false;
-    const parts = [];
+  if (finePointer && !reduced) {
+    const root = document.documentElement;
+    const dot = document.createElement("div");
+    const ring = document.createElement("div");
+    dot.className = "cursor-dot";
+    ring.className = "cursor-ring";
+    dot.setAttribute("aria-hidden", "true");
+    ring.setAttribute("aria-hidden", "true");
+    document.body.append(dot, ring);
 
-    const resize = () => {
-      const ratio = Math.min(devicePixelRatio || 1, 2);
-      w = innerWidth;
-      h = innerHeight;
-      splash.width = Math.round(w * ratio);
-      splash.height = Math.round(h * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-    };
-    resize();
-    addEventListener("resize", resize);
+    const TARGETS = "a, button, summary, label, input, textarea, select, [role='button']";
+    const FIELDS = "input, textarea, select";
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-    function tick() {
-      ctx.clearRect(0, 0, w, h);
+    let px = innerWidth / 2;
+    let py = innerHeight / 2;
+    let hovered = null;
+    let pressed = false;
 
-      for (let i = parts.length - 1; i >= 0; i--) {
-        const p = parts[i];
-        p.life -= p.decay;
-        if (p.life <= 0) {
-          parts.splice(i, 1);
-          continue;
-        }
+    function paint() {
+      dot.style.transform = `translate3d(${px}px, ${py}px, 0)`;
 
-        if (p.type === "frame") {
-          p.w += p.vw;
-          p.h += p.vh;
-          ctx.globalAlpha = Math.max(0, p.life) * p.alpha;
-          ctx.strokeStyle = p.color;
-          ctx.lineWidth = p.lw;
-          ctx.strokeRect(p.x - p.w / 2, p.y - p.h / 2, p.w, p.h);
-        } else {
-          p.vy += 0.16;
-          p.vx *= 0.95;
-          p.vy *= 0.98;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vr;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.globalAlpha = Math.max(0, p.life);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
+      const field = !!hovered && hovered.matches(FIELDS);
+      let ox = 0;
+      let oy = 0;
+      let scale = 0.4;
+
+      if (hovered && !field) {
+        const r = hovered.getBoundingClientRect();
+        scale = 1.6;
+        if (r.width <= 340 && r.height <= 180) {
+          ox = clamp((r.left + r.width / 2 - px) * 0.25, -14, 14);
+          oy = clamp((r.top + r.height / 2 - py) * 0.25, -14, 14);
         }
       }
 
-      ctx.globalAlpha = 1;
+      if (pressed && hovered) scale *= 0.8;
 
-      if (parts.length) {
-        requestAnimationFrame(tick);
-      } else {
-        running = false;
-        ctx.clearRect(0, 0, w, h);
-      }
+      ring.style.transform = `translate3d(${px + ox}px, ${py + oy}px, 0) scale(${scale})`;
+      ring.style.opacity = hovered && !field ? "1" : "0";
     }
 
-    function splashAt(x, y) {
-      if (parts.length > 240) return;
-
-      parts.push({
-        type: "frame",
-        x, y,
-        w: 8, h: 5,
-        vw: 6.4, vh: 4,
-        lw: 2.4,
-        alpha: 0.85,
-        life: 1,
-        decay: 0.036,
-        color: "#0b0b0d",
-      });
-
-      parts.push({
-        type: "frame",
-        x, y,
-        w: 2, h: 1.2,
-        vw: 3.4, vh: 2.1,
-        lw: 1.3,
-        alpha: 0.45,
-        life: 1,
-        decay: 0.022,
-        color: "#0b0b0d",
-      });
-
-      const count = 8 + Math.floor(Math.random() * 4);
-      for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 2 + Math.random() * 4.2;
-        parts.push({
-          type: "shard",
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1,
-          w: 4 + Math.random() * 4,
-          h: 2 + Math.random() * 2,
-          rot: Math.random() * Math.PI * 2,
-          vr: (Math.random() - 0.5) * 0.5,
-          life: 1,
-          decay: 0.02 + Math.random() * 0.014,
-          color: "#0b0b0d",
-        });
+    function onDark(node) {
+      let el = node;
+      while (el && el.nodeType === 1) {
+        const m = getComputedStyle(el).backgroundColor.match(/rgba?\(([^)]+)\)/);
+        if (m) {
+          const c = m[1].split(",").map(Number);
+          const alpha = c.length > 3 ? c[3] : 1;
+          if (alpha > 0.5) {
+            return (c[0] * 0.299 + c[1] * 0.587 + c[2] * 0.114) / 255 < 0.55;
+          }
+        }
+        el = el.parentElement;
       }
-
-      if (!running) {
-        running = true;
-        requestAnimationFrame(tick);
-      }
+      return false;
     }
 
-    addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      splashAt(e.clientX, e.clientY);
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+
+      px = e.clientX;
+      py = e.clientY;
+
+      const el = e.target instanceof Element ? e.target.closest(TARGETS) : null;
+      if (el !== hovered) {
+        hovered = el;
+        ring.classList.toggle("is-on-dark", el ? onDark(el) : false);
+      }
+      paint();
+
+      const field = !!el && el.matches(FIELDS);
+      root.classList.toggle("has-cursor", !field);
+      dot.style.opacity = field ? "0" : "1";
     }, { passive: true });
+
+    addEventListener("pointerdown", () => {
+      pressed = true;
+      paint();
+    });
+
+    addEventListener("pointerup", () => {
+      pressed = false;
+      paint();
+    });
+
+    document.addEventListener("mouseleave", () => {
+      hovered = null;
+      pressed = false;
+      root.classList.remove("has-cursor");
+      dot.style.opacity = "0";
+      ring.style.opacity = "0";
+    });
   }
 
   console.log("%cSujnan Acharya — portfolio", "font:700 14px Inter;color:#29166f");

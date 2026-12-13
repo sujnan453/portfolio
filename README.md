@@ -59,7 +59,7 @@ portfolio-v2/
 - **Hire me / Email me** open a contact modal; submitting it opens the user's
   email app with the message pre-filled (no backend, no data stored)
 - **Résumé bar** can be dismissed for the session
-- Click splash animation around the cursor (disabled with `prefers-reduced-motion`)
+- Precision cursor: a fine dot with a ring that appears over links and buttons (mouse only; off for touch and `prefers-reduced-motion`)
 - Animated stat counters, scroll reveals, sticky header shadow
 - Keyboard: `Esc` closes the open popup or mobile menu; focus stays trapped in dialogs
 - Respects `prefers-reduced-motion`
