@@ -282,7 +282,6 @@
 
   if (splash && !reduced) {
     const ctx = splash.getContext("2d");
-    const palette = ["#29166f", "#ffcf0d", "#5541a8"];
     let w = 0;
     let h = 0;
     let running = false;
@@ -311,25 +310,27 @@
           continue;
         }
 
-        if (p.type === "ring") {
-          p.radius += 2.8;
-          ctx.globalAlpha = p.life * 0.5;
+        if (p.type === "frame") {
+          p.w += p.vw;
+          p.h += p.vh;
+          ctx.globalAlpha = Math.max(0, p.life) * p.alpha;
           ctx.strokeStyle = p.color;
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx.lineWidth = p.lw;
+          ctx.strokeRect(p.x - p.w / 2, p.y - p.h / 2, p.w, p.h);
         } else {
-          p.vy += 0.2;
-          p.vx *= 0.96;
-          p.vy *= 0.985;
+          p.vy += 0.16;
+          p.vx *= 0.95;
+          p.vy *= 0.98;
           p.x += p.vx;
           p.y += p.vy;
+          p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
           ctx.globalAlpha = Math.max(0, p.life);
           ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
         }
       }
 
@@ -347,27 +348,45 @@
       if (parts.length > 240) return;
 
       parts.push({
-        type: "ring",
+        type: "frame",
         x, y,
-        radius: 2,
+        w: 8, h: 5,
+        vw: 6.4, vh: 4,
+        lw: 2.4,
+        alpha: 0.85,
         life: 1,
-        decay: 0.03,
-        color: "#29166f",
+        decay: 0.036,
+        color: "#0b0b0d",
       });
 
-      const count = 12 + Math.floor(Math.random() * 5);
+      parts.push({
+        type: "frame",
+        x, y,
+        w: 2, h: 1.2,
+        vw: 3.4, vh: 2.1,
+        lw: 1.3,
+        alpha: 0.45,
+        life: 1,
+        decay: 0.022,
+        color: "#0b0b0d",
+      });
+
+      const count = 8 + Math.floor(Math.random() * 4);
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 2 + Math.random() * 4.4;
+        const speed = 2 + Math.random() * 4.2;
         parts.push({
-          type: "dot",
+          type: "shard",
           x, y,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.1,
-          size: 2 + Math.random() * 3,
+          vy: Math.sin(angle) * speed - 1,
+          w: 4 + Math.random() * 4,
+          h: 2 + Math.random() * 2,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.5,
           life: 1,
-          decay: 0.017 + Math.random() * 0.012,
-          color: palette[(Math.random() * palette.length) | 0],
+          decay: 0.02 + Math.random() * 0.014,
+          color: "#0b0b0d",
         });
       }
 
